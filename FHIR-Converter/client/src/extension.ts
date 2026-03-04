@@ -33,6 +33,8 @@ import { registerCommand } from './view/common/commands/register-command';
 import { setStatusBar } from './view/common/status-bar/set-status-bar';
 import { convertCommand } from './view/user-commands/convert';
 import { convertFhirToFshCommand } from './view/user-commands/convert-fhirtofsh';
+import { createConverterWorkspaceCommand } from './view/user-commands/create-converter-workspace';
+import { updateTemplateFolderCommand } from './view/user-commands/update-template-folder';
 import { batchConvertCommand } from './view/user-commands/convert-batch';
 import { selectDataCommand } from './view/user-commands/select-data';
 import { selectTemplateCommand } from './view/user-commands/select-template';
@@ -86,8 +88,11 @@ export async function activate(context: vscode.ExtensionContext) {
 	client.start();
 
 	// Register commands
-	registerCommand(context, 'vscode-fhir-liquid-converter.convert', () => convertCommand(false));
-	registerCommand(context, 'vscode-fhir-liquid-converter.convertWithoutValidation', () => convertCommand(true));
+	registerCommand(context, 'vscode-fhir-liquid-converter.createConverterWorkspace', () => { throw new Error("Not implemented"); createConverterWorkspaceCommand(); } );
+	registerCommand(context, 'vscode-fhir-liquid-converter.updateTemplateFolder', () => { throw new Error("Not implemented"); updateTemplateFolderCommand()});
+	registerCommand(context, 'vscode-fhir-liquid-converter.convert', () => convertCommand(true, false));
+	registerCommand(context, 'vscode-fhir-liquid-converter.convertWithProfileValidation', () => convertCommand(true, true));
+	registerCommand(context, 'vscode-fhir-liquid-converter.convertWithoutSyntaxValidation', () => convertCommand(false, false));
 	registerCommand(context, 'vscode-fhir-liquid-converter.batchConvert', batchConvertCommand);
 	registerCommand(context, 'vscode-fhir-liquid-converter.selectData', selectDataCommand);
 	registerCommand(context, 'vscode-fhir-liquid-converter.selectTemplate', selectTemplateCommand);
