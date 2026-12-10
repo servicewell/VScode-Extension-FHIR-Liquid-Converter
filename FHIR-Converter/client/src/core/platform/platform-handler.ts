@@ -23,6 +23,7 @@ import * as path from 'path';
 import * as engineConstants from '../common/constants/engine';
 import { TemplateManagementError } from '../common/errors/template-management-error';
 import * as osUtils from '../common/utils/os-utils';
+import { LinuxPlatformData } from './linux-platform-data';
 import { MacPlatformData } from './mac-platform-data';
 import { IPlatformData } from './platform-data';
 import { WindowsPlatformData } from './windows-platform-data';
@@ -30,13 +31,14 @@ import { WindowsPlatformData } from './windows-platform-data';
 export class PlatformHandler {
 	private static _instance = new PlatformHandler();
 	private platformData: IPlatformData;
-	private supportedOS: Array<string> = ['win32', 'darwin'];
 	
 	private constructor() {
 		if (osUtils.isWindows()) {
 			this.platformData = new WindowsPlatformData();
 		} else if (osUtils.isMac()) {
 			this.platformData = new MacPlatformData();
+		} else if (os.platform() === 'linux') {
+			this.platformData = new LinuxPlatformData();
 		}
 	}
 
@@ -48,11 +50,8 @@ export class PlatformHandler {
 		return this.platformData;
 	}
 
-	isSupportedOS(): Boolean {
-		if (this.supportedOS.includes(os.platform())) {
-			return true;
-		}
-		return false;
+	isSupportedOS(): boolean {
+		return this.platformData !== undefined;
 	}
 
 	extractOras() {

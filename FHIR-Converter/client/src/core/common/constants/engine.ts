@@ -6,7 +6,9 @@
 import * as path from 'path';
 
 export const DefaultResultFile = 'temp.json';
-export const DefaultEngineExecCmd = 'dotnet Microsoft.Health.Fhir.Liquid.Converter.Tool.dll';
+export const DefaultEngineExecutable = 'dotnet';
+export const DefaultEngineAssembly = 'Microsoft.Health.Fhir.Liquid.Converter.Tool.dll';
+export const DefaultEngineExecCmd = `${DefaultEngineExecutable} ${DefaultEngineAssembly}`;
 export const DefaultEngineOrasPackageName = 'oras_osx_amd64.tar.gz';
 export const DefaultEngineOrasName = 'oras';
 // Resolve engine folder relative to the bundled dist folder (sits beside /engine in the VSIX layout)

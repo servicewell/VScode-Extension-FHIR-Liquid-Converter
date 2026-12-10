@@ -29,18 +29,16 @@ import * as stringUtils from '../../common/utils/string-utils';
 import { IConverterEngine } from './converter-engine';
 
 export class FhirConverterEngine implements IConverterEngine {
-	private _engineExecCmd: string;
 	private _templateFolder: string;
 	private _rootTemplate: string;
 	private _engineFolder: string;
 	private _resultFolder: string;
 
-	constructor(templateFolder: string, rootTemplate: string, resultFolder: string, engineFolder: string, engineExecCmd: string = engineConstants.DefaultEngineExecCmd) {
+	constructor(templateFolder: string, rootTemplate: string, resultFolder: string, engineFolder: string) {
 		this._templateFolder = templateFolder;
 		this._rootTemplate = rootTemplate;
 		this._resultFolder = resultFolder;
 		this._engineFolder = engineFolder;
-		this._engineExecCmd = engineExecCmd;
 	}
 
 	process(dataFile: string, skipValidation: boolean) {
@@ -59,20 +57,22 @@ export class FhirConverterEngine implements IConverterEngine {
 		const resultFile = path.join(this._resultFolder, stringUtils.getResultFileName(dataFile, this._rootTemplate, timestamp));
 		const defaultResultFile = path.join(this._resultFolder, engineConstants.DefaultResultFile);
 		const rootTemplate = stringUtils.getRelativePathWithoutExt(this._templateFolder, this._rootTemplate);
-		const paramList = [' convert', 
-			'-d', stringUtils.addQuotes(this._templateFolder), 
-			'-r',  stringUtils.addQuotes(rootTemplate), 
-			'-n', stringUtils.addQuotes(dataFile), 
-			'-f', stringUtils.addQuotes(defaultResultFile), 
-			'-t'];
+		const paramList = [
+			engineConstants.DefaultEngineAssembly,
+			'convert',
+			'-d', this._templateFolder,
+			'-r', rootTemplate,
+			'-n', dataFile,
+			'-f', defaultResultFile,
+			'-t'
+		];
 			
 		if (skipValidation) {
 			paramList.push('-a'); // Add the AllowOutputValidationErrors flag
 		}
 		
-		const cmd =  this._engineExecCmd + paramList.join(' ');
 		try {
-			cp.execSync(cmd, {
+			cp.execFileSync(engineConstants.DefaultEngineExecutable, paramList, {
 				cwd: this._engineFolder
 			});
 		} catch (err) {

@@ -74,11 +74,11 @@ FHIR Converted VS Code Extension also accompanies the following Microsoft open-s
 
 These products have the capability to convert HL7v2, C-CDA, XML and JSON data to FHIR bundles using [Liquid](https://shopify.github.io/liquid/) templates. Microsoft publishes ready-to-use Liquid templates for HL7v2 and C-CDA to FHIR conversion, as well as sample templates for JSON to FHIR conversion. JSON messages do not have a standardized message type structure like HL7v2 or C-CDA do, so we provide you with sample JSON messages and the corresponding liquid templates for you to easily modify per your own JSON.
 
-This extension provides an interactive editing and verification experience to create new templates and customize the default templates to meet specific needs. Currently, this extension is available on Windows and macOS system.
+This extension provides an interactive editing and verification experience to create new templates and customize the default templates to meet specific needs. Liquid template conversion runs on Windows, macOS, and Linux.
 
 ## Getting started
 
-Before using the extension, you need to confirm whether the [.Net Core 3.1](https://dotnet.microsoft.com/download/dotnet/3.1) is installed in your machine. If not, you should download it first.
+Install the [.NET 8 runtime](https://dotnet.microsoft.com/download/dotnet/8.0) and make sure `dotnet` is on the PATH of the machine running the VS Code extension host.
 
 After you have installed the extension, follow these steps to edit the templates:
 1. Login to your ACR if needed.

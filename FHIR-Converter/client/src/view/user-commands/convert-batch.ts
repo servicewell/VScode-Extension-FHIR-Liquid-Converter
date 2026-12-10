@@ -41,18 +41,18 @@ export async function batchConvertCommand(uri?: vscode.Uri) {
 
 		const rootTemplateName = stringUtils.getRelativePathWithoutExt(templateFolder, rootTemplate);
 		const cmdParts = [
+			engineConstants.DefaultEngineAssembly,
 			'convert',
-			'-d', stringUtils.addQuotes(templateFolder),
-			'-r', stringUtils.addQuotes(rootTemplateName),
-			'-i', stringUtils.addQuotes(sourceFolder),
-			'-o', stringUtils.addQuotes(targetFolder),
+			'-d', templateFolder,
+			'-r', rootTemplateName,
+			'-i', sourceFolder,
+			'-o', targetFolder,
 			'-t'
 		];
 
-		const cmd = `${engineConstants.DefaultEngineExecCmd} ${cmdParts.join(' ')}`;
-		logChannel.appendLine(`Running batch convert: ${cmd}`);
+		logChannel.appendLine(`Running batch convert: ${engineConstants.DefaultEngineExecutable} ${cmdParts.join(' ')}`);
 
-		cp.execSync(cmd, { cwd: engineConstants.DefaultEngineFolder, stdio: 'inherit' });
+		cp.execFileSync(engineConstants.DefaultEngineExecutable, cmdParts, { cwd: engineConstants.DefaultEngineFolder, stdio: 'inherit' });
 
 		await normalizeOutputFiles(targetFolder);
 		const sourceTag = path.relative(workspacePath, sourceFolder) || path.basename(sourceFolder);
