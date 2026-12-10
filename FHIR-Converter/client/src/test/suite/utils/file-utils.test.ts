@@ -44,7 +44,7 @@ suite('File Utils Test Suite', () => {
 
 	test('Function createFolders - should create recursive folders when the folder do not exist', () => {
 		if (fs.existsSync(multiLayerFolder)) {
-			fs.rmdirSync(multiLayerFolder, { recursive: true });
+			fs.rmSync(multiLayerFolder, { recursive: true });
 		}
 		const exists = fileUtils.checkCreateFolders(multiLayerFolder);
 		assert.strictEqual(exists, false);
