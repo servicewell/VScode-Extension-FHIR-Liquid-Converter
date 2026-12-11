@@ -21,7 +21,7 @@ import * as assert from 'assert';
 import * as fs from 'fs';
 import { beforeEach } from 'mocha';
 import * as path from 'path';
-import { DefaultEngineFolder } from '../../../../core/common/constants/engine';
+import { DefaultEngineFolder, DefaultResultFile } from '../../../../core/common/constants/engine';
 import { FhirConverterEngine } from '../../../../core/converter/engine/fhir-converter-engine';
 
 suite('Hl7v2 Converter Engine Test Suite', () => {
@@ -32,7 +32,7 @@ suite('Hl7v2 Converter Engine Test Suite', () => {
 	const emptyDataPath = path.join(testPath, 'data/Hl7v2/empty.hl7');
 	const templateFolder = path.join(testPath, 'templates/Hl7v2');
 	const invalidTemplateFolder = path.join(testPath, 'templates');
-	const resultFile = path.join(resultFolder, 'temp.json');
+	const resultFile = path.join(resultFolder, DefaultResultFile);
 	const rootTemplate = 'ADT_A01.liquid';
 	const invalidrootTemplate = 'Invalid_template';
 	const hl7v2Engine = new FhirConverterEngine(templateFolder, rootTemplate, resultFolder, null, DefaultEngineFolder);
@@ -114,7 +114,7 @@ suite('CCDA Converter Engine Test Suite', () => {
 	const emptyDataPath = path.join(testPath, 'data/C-CDA/empty.ccda');
 	const templateFolder = path.join(testPath, 'templates/C-CDA');
 	const invalidTemplateFolder = path.join(testPath, 'templates');
-	const resultFile = path.join(resultFolder, 'temp.json');
+	const resultFile = path.join(resultFolder, DefaultResultFile);
 	const rootTemplate = 'CCD.liquid';
 	const invalidrootTemplate = 'Invalid_template';
 	const ccdaEngine = new FhirConverterEngine(templateFolder, rootTemplate, resultFolder, null, DefaultEngineFolder);
