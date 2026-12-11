@@ -29,6 +29,8 @@ import { showDifferentialView } from '../common/editor/show-differential-view';
 import { showResultEditor } from '../common/editor/show-result-editor';
 import * as interaction from '../common/file-dialog/file-dialog-interaction';
 import { logChannel } from '../../extension';
+import * as path from 'path';
+import * as fs from 'fs';
 
 export async function convertCommand(syntaxValidation: boolean, profileValidation: boolean) {
 	// Add conversion bar
@@ -60,7 +62,7 @@ export async function convertCommand(syntaxValidation: boolean, profileValidatio
 
 		// Add trace info to the template
 		const enableUnusedSegmentsDiagnostic = globals.settingManager.getWorkspaceConfiguration(configurationConstants.enableUnusedSegmentsDiagnosticKey);
-		if (enableUnusedSegmentsDiagnostic) {
+		if (enableUnusedSegmentsDiagnostic && result.traceInfo) {
 			const traceInfo = result.traceInfo;
 			unusedSegmentsDiagnostic.updateDiagnostics(vscode.Uri.file(dataFile), traceInfo['UnusedSegments']);
 		} else {
@@ -81,16 +83,29 @@ export async function convertCommand(syntaxValidation: boolean, profileValidatio
 		// Obtain the enableDiffView option from the settings.
 		const enableDiff = globals.settingManager.getWorkspaceConfiguration(configurationConstants.enableDiffViewKey);
 		if (!enableDiff) {
-			await showResultEditor(vscode.Uri.file(result.resultFile));
+			if (fs.existsSync(result.resultFile)) {
+				await showResultEditor(vscode.Uri.file(result.resultFile));
+			}
+			else {
+				const thirdGroup = vscode.window.tabGroups.all.find(group => group.viewColumn === vscode.ViewColumn.Three);
+				if (thirdGroup) {
+					await vscode.window.tabGroups.close(thirdGroup, true);
+				}
+			}
 		} else {
 			// Get the history
 			const history = converter.getHistory(result.resultFile);
-			if (history.length === 1) {
+			if (history.length === 1 && path.normalize(history[0]) === path.normalize(result.resultFile)) {
 				// Show result in the editor
 				await showResultEditor(vscode.Uri.file(history[0]));
-			} else if (history.length > 1) {
+			} else if (history.length > 1 && path.normalize(history[0]) === path.normalize(result.resultFile)) {
 				// Show result with the differential view
 				await showDifferentialView(vscode.Uri.file(history[1]), vscode.Uri.file(history[0]));
+			} else {
+				const thirdGroup = vscode.window.tabGroups.all.find(group => group.viewColumn === vscode.ViewColumn.Three);
+				if (thirdGroup) {
+					await vscode.window.tabGroups.close(thirdGroup, true);
+				}
 			}
 		}
 		await vscode.commands.executeCommand('workbench.action.closeOtherEditors');
