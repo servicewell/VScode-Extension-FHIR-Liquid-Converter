@@ -1,0 +1,2 @@
+/FHIR-Converter/client/scripts/install-engine.sh text eol=lf
+/FHIR-Converter/test-data/download-templates.sh text eol=lf

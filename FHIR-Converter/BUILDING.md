@@ -1,31 +1,28 @@
-# Build and Package (VSIX)
-
-Step-by-step to create a bundled VSIX from this repo.
+# Build and package the VSIX
 
 ## Prerequisites
-- Node.js 20+ (22 works too)
-- npm 10+
-- Git for Windows (Git Bash available at `C:\Program Files\Git\bin\bash.exe`)
 
-## Build steps (Windows, PowerShell)
-```pwsh
+- Node.js 20 or later and npm 10 or later.
+- Bash, curl, and unzip for downloading and unpacking the bundled engine. On Windows, install Git for Windows with Git Bash.
+- .NET 8 runtime on `PATH` to run the engine and exercise the conversion commands.
+
+## Create the package
+
+From the repository root, run
+
+```sh
 cd FHIR-Converter
-# Install deps without triggering the bash-based postinstall
-npm install --ignore-scripts
-# Run postinstall using Git Bash (downloads engine + installs client/server deps)
-npm run postinstall_with_git_bash
-# Compile TypeScript
-npm run compile
-# Bundle client + server with esbuild (outputs to dist/)
-npm run bundle
-# Create the VSIX (outputs vscode-fhir-liquid-converter-<version>.vsix in this folder)
 npm run package
 ```
 
-## Install the VSIX in VS Code
-- Command Palette → “Extensions: Install from VSIX…” → pick the generated `.vsix`
-- Or: `code --install-extension .\vscode-fhir-liquid-converter-<version>.vsix --force`
+The package command installs the locked dependencies, downloads the pinned conversion engine from NuGet, and builds the client and language server. Packaging checks that the third-party notices cover the locked runtime dependencies and the pinned engine.
 
-## Notes
-- If you lack Git Bash, install Git for Windows or adjust `postinstall_with_git_bash` to point at your Bash path.
-- The package script bundles everything into `dist/` to keep the VSIX small; `main` and the language server both load from `dist`.
+Install the resulting `vscode-fhir-liquid-converter-<version>.vsix` with **Extensions: Install from VSIX…** in VS Code.
+
+## Redistribute the VSIX
+
+The package includes the license and notice files. Review the separate redistribution terms for Microsoft.Data.SqlClient.SNI.runtime in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt), including the terms for distributors and external end users, before distributing the VSIX.
+
+## Run tests
+
+From `FHIR-Converter`, run `npm run download-templates` to prepare the conversion fixtures, then run `npm test`. On a headless Linux machine, run the tests under Xvfb.
